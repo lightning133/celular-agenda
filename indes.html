@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MarcarJogos — Especial de Natal VIP</title>
+  <style>
+    :root{
+      --bg1: #7f1d1d; /* vermelho escuro */
+      --bg2: #065f46; /* verde escuro */
+      --accent: #fbbf24; /* dourado */
+      --card: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.06);
+      --text: #f8f8f8;
+      --muted: rgba(248,248,248,0.7);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      color:var(--text);
+      background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 60%, #0f172a 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .snow {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      overflow:hidden;
+    }
+    .snow i{
+      position:absolute;
+      top:-10%;
+      width:8px;
+      height:8px;
+      background:rgba(255,255,255,0.9);
+      border-radius:50%;
+      opacity:0.9;
+      filter:blur(0.3px);
+      animation-name:fall, sway;
+      animation-iteration-count:infinite;
+      animation-timing-function: linear;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      max-width:1100px;
+      margin:28px auto;
+      padding:28px;
+      box-sizing:border-box;
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .brand .logo{
+      font-size:40px;
+      transform:rotate(-6deg);
+      text-shadow:0 6px 12px rgba(0,0,0,0.4);
+    }
+    .brand h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:0.2px;
+    }
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .user-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:10px 14px;
+      border:1px solid var(--glass-border);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      box-shadow:0 8px 20px rgba(0,0,0,0.35);
+      flex-wrap:wrap;
+      max-width:360px;
+    }
+    .badge-pro{
+      background:var(--accent);
+      color:#7f1d1d;
+      padding:4px 8px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+    }
+    .btn{
+      background:var(--accent);
+      color: #7f1d1d;
+      border:0;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .btn.sm{
+      padding:6px 10px;
+      font-size:11px;
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+    }
+
+    .card{
+      background: var(--card);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid var(--glass-border);
+    }
+
+    label{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
+    input[type="text"], input[type="date"], input[type="time"], select, textarea{
+      width:100%;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:rgba(255,255,255,0.02);
+      color:var(--text);
+      box-sizing:border-box;
+      font-size:14px;
+    }
+    textarea{min-height:70px;resize:vertical}
+
+    .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .muted{color:var(--muted);font-size:13px}
+
+    .match{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      margin-bottom:10px;
+      align-items:flex-start;
+    }
+    .match .meta{font-size:13px;color:var(--muted)}
+    .match .when{font-weight:700;margin-bottom:6px}
+
+    .small{font-size:12px;color:var(--muted)}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:880px){
+      main{grid-template-columns:1fr; }
+      .brand h1{font-size:18px}
+    }
+
+    .notice{padding:10px;border-radius:8px;background:rgba(0,0,0,0.25);font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.04);font-size:12px}
+
+    .vip-box{
+      margin-top:8px;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(135deg, rgba(251,191,36,0.22), rgba(250,204,21,0.05));
+      border:1px solid rgba(251,191,36,0.35);
+      font-size:12px;
+    }
+    .vip-title{
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:4px;
+      margin-bottom:4px;
+    }
+    .vip-benefits{
+      margin:4px 0 0 0;
+      padding-left:16px;
+    }
+    .vip-benefits li{
+      margin-bottom:2px;
+    }
+    .vip-msg{
+      margin-top:6px;
+      font-size:12px;
+      color:#fefce8;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">❄️🎄</div>
+        <div>
+          <h1>MarcarJogos — Especial de Natal</h1>
+          <p>Grátis: 1 partida por dia • VIP R$ 12,00: sem limites, experiência premium</p>
+        </div>
+      </div>
+
+      <div class="user-card" id="userCard">
+        <div style="flex:1;min-width:130px">
+          <div id="userName" style="font-weight:700">Convidado</div>
+          <div style="font-size:12px;color:var(--muted)" id="userEmail">—</div>
+          <div id="vipWelcome" class="vip-msg" style="display:none;">
+            Bem-vindo, senhor, você está em um modo de classe agora.
+          </div>
+        </div>
+        <div id="proBadgeArea" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:150px">
+          <div id="proBadge" style="display:none" class="badge-pro">
+            ⭐ VIP ATIVO
+          </div>
+
+          <!-- Plano VIP -->
+          <div class="vip-box">
+            <div class="vip-title">
+              🎁 Plano VIP — R$ 12,00
+            </div>
+            <div>Formas de pagamento: Cartão, Boleto, Pix</div>
+            <div style="margin-top:4px">
+              <span class="pill">Ou use código especial:</span>
+            </div>
+            <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;align-items:center">
+              <input type="text" id="vipCode" placeholder="Código VIP (ex: 000)" style="width:90px;padding:4px 6px;font-size:12px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.3);color:var(--text)">
+              <button class="btn sm" id="vipCodeBtn">Ativar com código</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn sm" id="upgradeBtn">Pagar VIP R$ 12,00</button>
+            <button class="btn ghost sm" id="logoutBtn">Sair</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Form -->
+      <section class="card">
+        <h3 style="margin-top:0;margin-bottom:8px">Agendar partida</h3>
+
+        <form id="matchForm">
+          <label>Esporte
+            <select id="sport">
+              <option>Vôlei</option>
+              <option>Basquete</option>
+              <option>Futebol de Salão</option>
+              <option>Suíço Americano</option>
+              <option>Peteca</option>
+              <option>Handebol</option>
+            </select>
+          </label>
+
+          <div style="display:flex;gap:8px">
+            <div style="flex:1">
+              <label>Data
+                <input type="date" id="date" />
+              </label>
+            </div>
+            <div style="width:120px">
+              <label>Hora
+                <input type="time" id="time" />
+              </label>
+            </div>
+          </div>
+
+          <label>Local (quadra/endereço)
+            <input type="text" id="venue" placeholder="Ex: Quadra 3, Parque X" />
+          </label>
+
+          <label>Notas
+            <textarea id="notes" placeholder="Ex: levar bola, equipes mistas..."></textarea>
+          </label>
+
+          <div class="actions">
+            <button class="btn" type="submit">Agendar</button>
+            <button class="btn ghost" type="button" id="clearBtn">Limpar</button>
+            <button class="btn ghost" type="button" id="sampleBtn">Importar Exemplo</button>
+          </div>
+
+          <div style="height:10px"></div>
+          <div id="msg" class="notice" style="display:none"></div>
+        </form>
+
+        <hr style="opacity:0.06;margin:14px 0">
+
+        <div>
+          <h4 style="margin:0 0 8px 0">Sua conta</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="profileName" placeholder="Nome (ex: João)" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)" />
+            <input type="text" id="profileEmail" placeholder="Email (opcional)" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)" />
+            <button class="btn ghost" id="saveProfileBtn">Salvar perfil</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,0.12);padding-top:10px">
+          <h4 style="margin:0 0 6px 0">Benefícios do VIP</h4>
+          <ul class="vip-benefits">
+            <li>Melhor acessibilidade e navegação mais simples.</li>
+            <li>Filtros avançados para encontrar partidas com mais facilidade.</li>
+            <li>Sem propagandas atrapalhando a tela.</li>
+            <li>Agendamentos ilimitados em qualquer horário.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- List -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Partidas agendadas</h3>
+          <div class="pill" id="totalCount">0</div>
+        </div>
+
+        <div id="matchesList" style="margin-top:12px;max-height:60vh;overflow:auto"></div>
+
+        <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,0.03);padding-top:12px">
+          <h4 style="margin:0 0 8px 0">Regras</h4>
+          <div class="muted">
+            <p style="margin:6px 0">• <strong>GRÁTIS</strong>: 1 agendamento por dia (precisa esperar 24 horas para agendar outra partida).</p>
+            <p style="margin:6px 0">• <strong>VIP (R$ 12,00)</strong>: agendamentos ilimitados, experiência sem anúncios e navegação premium.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Construído com ❤️ — plano VIP apenas simulado. Para produção, conecte a um gateway de pagamento real.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_USER = 'mj_user_v1';
+    const STORAGE_MATCHES = 'mj_matches_v1';
+
+    function readUser(){
+      try{
+        const raw = localStorage.getItem(STORAGE_USER);
+        if(raw) return JSON.parse(raw);
+      }catch(e){}
+      return { name: 'Convidado', email: '', isPaid:false, lastScheduledAt: null };
+    }
+    function writeUser(u){ localStorage.setItem(STORAGE_USER, JSON.stringify(u)); }
+
+    function readMatches(){
+      try{
+        const raw = localStorage.getItem(STORAGE_MATCHES);
+        if(raw) return JSON.parse(raw);
+      }catch(e){}
+      return [];
+    }
+    function writeMatches(arr){ localStorage.setItem(STORAGE_MATCHES, JSON.stringify(arr)); }
+
+    function formatDateTime(iso){
+      const d = new Date(iso);
+      if(Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString();
+    }
+
+    function showMsg(text, type='info', timeout=4000){
+      const el = document.getElementById('msg');
+      el.style.display = 'block';
+      el.textContent = text;
+      el.style.background = (type === 'error') ? 'rgba(128,0,0,0.6)' : 'rgba(0,0,0,0.25)';
+      if(timeout>0){
+        clearTimeout(el._t);
+        el._t = setTimeout(()=> el.style.display='none', timeout);
+      }
+    }
+
+    let user = readUser();
+    let matches = readMatches();
+
+    const userNameEl = document.getElementById('userName');
+    const userEmailEl = document.getElementById('userEmail');
+    const proBadge = document.getElementById('proBadge');
+    const vipWelcome = document.getElementById('vipWelcome');
+    const upgradeBtn = document.getElementById('upgradeBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const vipCodeInput = document.getElementById('vipCode');
+    const vipCodeBtn = document.getElementById('vipCodeBtn');
+
+    const matchForm = document.getElementById('matchForm');
+    const sportEl = document.getElementById('sport');
+    const dateEl = document.getElementById('date');
+    const timeEl = document.getElementById('time');
+    const venueEl = document.getElementById('venue');
+    const notesEl = document.getElementById('notes');
+    const matchesList = document.getElementById('matchesList');
+    const totalCount = document.getElementById('totalCount');
+
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+    const saveProfileBtn = document.getElementById('saveProfileBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const sampleBtn = document.getElementById('sampleBtn');
+
+    function renderUser(){
+      userNameEl.textContent = user.name || 'Convidado';
+      userEmailEl.textContent = user.email || '—';
+      if(user.isPaid){
+        proBadge.style.display = 'inline-flex';
+        vipWelcome.style.display = 'block';
+      } else {
+        proBadge.style.display = 'none';
+        vipWelcome.style.display = 'none';
+      }
+      profileName.value = user.name === 'Convidado' ? '' : user.name;
+      profileEmail.value = user.email || '';
+    }
+
+    function renderMatches(){
+      matchesList.innerHTML = '';
+      totalCount.textContent = matches.length;
+      if(matches.length === 0){
+        const emp = document.createElement('div');
+        emp.className = 'muted';
+        emp.textContent = 'Nenhuma partida agendada — seja o primeiro!';
+        matchesList.appendChild(emp);
+        return;
+      }
+      const copy = [...matches].sort((a,b)=> new Date(a.when) - new Date(b.when));
+      copy.forEach(m=>{
+        const node = document.createElement('div');
+        node.className = 'match';
+        node.innerHTML = `
+          <div style="flex:1">
+            <div class="when">${m.sport} — ${formatDateTime(m.when)}</div>
+            <div class="meta">${m.venue} ${m.notes ? '• ' + m.notes : ''}</div>
+            <div class="small">Publicado por ${m.createdBy}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn ghost small" data-id="${m.id}" data-action="share">Compartilhar</button>
+            <button class="btn small" data-id="${m.id}" data-action="cancel" style="background:rgba(255,90,90,0.95);color:#fff;border:0">Cancelar</button>
+          </div>
+        `;
+        matchesList.appendChild(node);
+      });
+
+      matchesList.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const id = btn.getAttribute('data-id');
+          const action = btn.getAttribute('data-action');
+          if(action === 'share') {
+            const m = matches.find(x=>''+x.id === id);
+            if(m){
+              navigator.clipboard?.writeText(JSON.stringify(m))
+                .then(()=> showMsg('Partida copiada para a área de transferência (JSON).', 'info', 2500))
+                .catch(()=> showMsg('Falha ao copiar.', 'error', 3000))
+            }
+          } else if(action === 'cancel'){
+            const ok = confirm('Deseja cancelar esta partida?');
+            if(!ok) return;
+            matches = matches.filter(x=>''+x.id !== id);
+            writeMatches(matches);
+            renderMatches();
+            showMsg('Partida removida.', 'info', 2500);
+          }
+        });
+      });
+    }
+
+    function canScheduleNow(){
+      if(user.isPaid) return {ok:true};
+      if(!user.lastScheduledAt) return {ok:true};
+      const last = new Date(user.lastScheduledAt).getTime();
+      const now = Date.now();
+      const diff = now - last;
+      const dayMs = 24 * 60 * 60 * 1000;
+      if(diff >= dayMs) return {ok:true};
+      const remain = dayMs - diff;
+      const hours = Math.floor(remain / (1000*60*60));
+      const minutes = Math.floor((remain % (1000*60*60)) / (1000*60));
+      return {ok:false, hours, minutes};
+    }
+
+    matchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const sport = sportEl.value;
+      const date = dateEl.value;
+      const time = timeEl.value;
+      const venue = venueEl.value.trim();
+      const notes = notesEl.value.trim();
+      if(!date || !time || !venue){
+        showMsg('Preencha data, hora e local.', 'error', 3500);
+        return;
+      }
+
+      const check = canScheduleNow();
+      if(!check.ok){
+        showMsg(`Conta gratuita: aguarde ${check.hours}h ${check.minutes}m para agendar outro jogo.`, 'error', 6000);
+        return;
+      }
+
+      const when = new Date(date + 'T' + time);
+      if(Number.isNaN(when.getTime())){
+        showMsg('Data/hora inválida.', 'error', 3000);
+        return;
+      }
+
+      const newMatch = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        sport, when: when.toISOString(), venue, notes, createdBy: user.name || 'Convidado'
+      };
+      matches.push(newMatch);
+      writeMatches(matches);
+
+      user.lastScheduledAt = new Date().toISOString();
+      writeUser(user);
+
+      renderMatches();
+      renderUser();
+      showMsg('Partida agendada com sucesso!', 'info', 3000);
+
+      sportEl.value = 'Vôlei';
+      dateEl.value = '';
+      timeEl.value = '';
+      venueEl.value = '';
+      notesEl.value = '';
+    });
+
+    upgradeBtn.addEventListener('click', function(){
+      const ok = confirm('Simulação de pagamento: confirmar compra do Plano VIP por R$ 12,00?');
+      if(!ok) return;
+      user.isPaid = true;
+      writeUser(user);
+      renderUser();
+      showMsg('VIP ativado! Bem-vindo, senhor, você está em um modo de classe agora.', 'info', 5000);
+    });
+
+    vipCodeBtn.addEventListener('click', function(){
+      const code = vipCodeInput.value.trim();
+      if(!code){
+        showMsg('Digite o código para ativar o VIP.', 'error', 3000);
+        return;
+      }
+      if(code === '000'){
+        user.isPaid = true;
+        writeUser(user);
+        renderUser();
+        showMsg('Código aceito! VIP ativado. Bem-vindo, senhor, você está em um modo de classe agora.', 'info', 5000);
+      } else {
+        showMsg('Código inválido para VIP.', 'error', 3000);
+      }
+    });
+
+    logoutBtn.addEventListener('click', function(){
+      const ok = confirm('Sair e voltar para usuário convidado? Isso também limpa as partidas salvas.');
+      if(!ok) return;
+      user = { name: 'Convidado', email: '', isPaid:false, lastScheduledAt: null };
+      matches = [];
+      writeUser(user);
+      writeMatches(matches);
+      renderUser();
+      renderMatches();
+      showMsg('Deslogado e dados limpos (apenas local).', 'info', 3000);
+    });
+
+    saveProfileBtn.addEventListener('click', function(){
+      const n = profileName.value.trim();
+      const em = profileEmail.value.trim();
+      if(!n){
+        showMsg('Coloque seu nome.', 'error', 2500);
+        return;
+      }
+      user.name = n;
+      user.email = em;
+      writeUser(user);
+      renderUser();
+      showMsg('Perfil salvo.', 'info', 2000);
+    });
+
+    clearBtn.addEventListener('click', function(){
+      sportEl.value = 'Vôlei';
+      dateEl.value = '';
+      timeEl.value = '';
+      venueEl.value = '';
+      notesEl.value = '';
+      showMsg('Formulário limpo.', 'info', 1400);
+    });
+
+    sampleBtn.addEventListener('click', function(){
+      const sample = [
+        { id: 's1', sport:'Vôlei', when: new Date(Date.now()+48*3600*1000).toISOString(), venue:'Quadra A', notes:'Amistoso', createdBy:'Equipe A' },
+        { id: 's2', sport:'Basquete', when: new Date(Date.now()+72*3600*1000).toISOString(), venue:'Quadra B', notes:'Treino', createdBy:'Time B' }
+      ];
+      matches = sample.concat(matches);
+      writeMatches(matches);
+      renderMatches();
+      showMsg('Dados de exemplo adicionados.', 'info', 2000);
+    });
+
+    function init(){
+      user = readUser();
+      matches = readMatches();
+      renderUser();
+      renderMatches();
+    }
+    init();
+
+    (function createSnow(){
+      const container = document.getElementById('snow');
+      const flakes = 120;
+      for(let i=0;i<flakes;i++){
+        const el = document.createElement('i');
+        const size = Math.random()*4 + 2;
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.left = Math.random()*100 + '%';
+        const duration = (Math.random()*30 + 10).toFixed(2) + 's';
+        const delay = (Math.random()*-30).toFixed(2) + 's';
+        el.style.animationDuration = duration + ', ' + (Math.random()*6 + 3).toFixed(2) + 's';
+        el.style.animationDelay = delay + ', 0s';
+        el.style.opacity = (Math.random()*0.6+0.4).toFixed(2);
+        el.style.transform = 'translateY(-10vh)';
+        container.appendChild(el);
+      }
+
+      const style = document.createElement('style');
+      style.innerHTML = `
+        @keyframes fall {
+          0%{ transform: translateY(-10vh); }
+          100%{ transform: translateY(110vh); }
+        }
+        @keyframes sway {
+          0%{ transform: translateX(0px); }
+          50%{ transform: translateX(20px); }
+          100%{ transform: translateX(-10px); }
+        }
+      `;
+      document.head.appendChild(style);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>MarcarJogos - Planos</title>
+  <style>
+    /* Tamanho aproximado de iPhone 16 (em proporção) */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .phone {
+      width: 390px;          /* largura típica iPhone */
+      height: 844px;         /* altura típica iPhone */
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      border: 8px solid #111;
+      background: radial-gradient(circle at top left, #ff4d4d, #14532d 60%, #020617);
+      color: #f9fafb;
+    }
+
+    /* neve */
+    .snow {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(#fff 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      padding: 28px 22px 24px;
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .titles h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+    }
+
+    .titles p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: rgba(248,250,252,0.85);
+    }
+
+    .cards {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.72);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(248,250,252,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .price {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .price.vip {
+      background: #facc15;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(226,232,240,0.95);
+    }
+
+    ul li::before {
+      content: "• ";
+      color: #22c55e;
+    }
+
+    .btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-free {
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+    }
+
+    .btn-vip {
+      background: #f59e0b;
+      color: #7f1d1d;
+      box-shadow: 0 0 20px rgba(250,204,21,0.6);
+    }
+
+    .extra {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(248,250,252,0.85);
+      text-align: center;
+    }
+
+    .codigo {
+      font-weight: 700;
+      color: #facc15;
+    }
+
+    footer {
+      margin-top: auto;
+      font-size: 11px;
+      text-align: center;
+      color: rgba(226,232,240,0.76);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="snow"></div>
+    <div class="content">
+      <header>
+        <div class="logo">🎄</div>
+        <div class="titles">
+          <h1>MarcarJogos</h1>
+          <p>Especial de Natal — escolha Free ou VIP (R$ 12,00)</p>
+        </div>
+      </header>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Plano Free</div>
+            <div class="price">R$ 0,00</div>
+          </div>
+          <ul>
+            <li>1 partida por dia</li>
+            <li>espera de 24h para marcar de novo</li>
+            <li>acesso básico aos esportes</li>
+          </ul>
+          <button class="btn btn-free">Continuar no gratuito</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Plano VIP</div>
+            <div class="price vip">R$ 12,00 / mês</div>
+          </div>
+          <ul>
+            <li>melhor acessibilidade</li>
+            <li>mais fácil de encontrar partidas</li>
+            <li>sem propagandas</li>
+            <li>agendamentos ilimitados</li>
+          </ul>
+          <button class="btn btn-vip">Ativar VIP</button>
+        </div>
+      </div>
+
+      <p class="extra">
+        Você também pode ativar com código especial para pessoas especiais:
+        <span class="codigo">000</span>.
+      </p>
+
+      <footer>Todos os esportes: vôlei, basquete, futsal, suíço, peteca, handebol e mais.</footer>
+    </div>
+  </div>
+</body>
+</html>
